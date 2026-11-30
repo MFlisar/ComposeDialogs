@@ -28,7 +28,7 @@ import kotlinx.datetime.LocalDate
 import com.michaelflisar.composedialogs.dialogs.date.*
 import androidx.compose.material3.minimumInteractiveComponentSize as material3MinimumInteractiveComponentSize
 
-internal object Material3DateUIProvider : DateUIProvider {
+internal object Material3DateUIProvider : DateRangeUIProvider {
     @Composable
     override fun Text(
         text: String,
@@ -207,6 +207,45 @@ internal object Material3DateUIProvider : DateUIProvider {
                     }
                 }
             }
+        }
+    }
+
+    @Composable
+    override fun CalendarRangeCell(
+        date: LocalDate,
+        type: DateRangePickerCellType,
+        modifier: Modifier,
+        onClick: () -> Unit,
+    ) {
+        val selected = type.selectedStart || type.selectedEnd
+        val background = when {
+            selected -> MaterialTheme.colorScheme.primary
+            type.inRange -> MaterialTheme.colorScheme.primary.copy(alpha = 0.12f)
+            else -> Color.Transparent
+        }
+        val textColor = when {
+            selected -> MaterialTheme.colorScheme.onPrimary
+            !type.enabled -> MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
+            else -> MaterialTheme.colorScheme.onSurface
+        }
+        var cellModifier = modifier
+            .clip(MaterialTheme.shapes.small)
+            .background(background)
+        if (type.today && !selected) {
+            cellModifier = cellModifier.border(
+                2.dp,
+                MaterialTheme.colorScheme.primary,
+                MaterialTheme.shapes.small
+            )
+        }
+        if (type.enabled) {
+            cellModifier = cellModifier.clickable(onClick = onClick)
+        }
+        Box(
+            contentAlignment = Alignment.Center,
+            modifier = cellModifier
+        ) {
+            androidx.compose.material3.Text(date.day.toString(), color = textColor)
         }
     }
 }

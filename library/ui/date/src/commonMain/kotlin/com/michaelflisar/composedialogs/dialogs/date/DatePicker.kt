@@ -1,23 +1,22 @@
 package com.michaelflisar.composedialogs.dialogs.date
 
 import androidx.compose.animation.animateContentSize
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.pager.PagerState
 import androidx.compose.foundation.pager.HorizontalPager
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.backhandler.BackHandler
+import com.michaelflisar.composedialogs.dialogs.date.ui.internal.CalendarPageData
 import com.michaelflisar.composedialogs.dialogs.date.ui.CalendarHeader
 import com.michaelflisar.composedialogs.dialogs.date.ui.CalendarMonth
 import com.michaelflisar.composedialogs.dialogs.date.ui.CalendarSelectListMonth
 import com.michaelflisar.composedialogs.dialogs.date.ui.CalendarSelectListYear
-import com.michaelflisar.composedialogs.dialogs.date.ui.internal.CalendarPageData
 import com.michaelflisar.composedialogs.dialogs.date.ui.internal.DatePickerViewState
 
 /**
@@ -27,18 +26,36 @@ import com.michaelflisar.composedialogs.dialogs.date.ui.internal.DatePickerViewS
  * and any controls that use that state. [config] controls formatting and behavior
  * as well as the supported year range.
  *
- * @param modifier modifier applied to the calendar while showing a month
+ * @param modifier modifier applied to the calendar content
  */
 @Composable
-@OptIn(ExperimentalComposeUiApi::class)
 fun DatePicker(
     uiProvider: DateUIProvider,
     state: DatePickerState,
     config: DatePickerConfig,
     modifier: Modifier = Modifier,
 ) {
-    val pagerState = state.pagerState
-    val viewState = state.viewState
+    CalendarPickerContent(
+        pagerState = state.pagerState,
+        viewState = state.viewState,
+        config = config,
+        uiProvider = uiProvider,
+        modifier = modifier
+    ) { year, month ->
+        CalendarMonth(state.date, config, year, month, uiProvider)
+    }
+}
+
+@Composable
+@OptIn(ExperimentalComposeUiApi::class)
+internal fun CalendarPickerContent(
+    pagerState: PagerState,
+    viewState: MutableState<DatePickerViewState>,
+    config: DatePickerConfig,
+    uiProvider: DateUIProvider,
+    modifier: Modifier,
+    calendarMonth: @Composable (year: Int, month: Int) -> Unit
+) {
     val pageData = remember(pagerState.currentPage, config.years) {
         derivedStateOf {
             CalendarPageData(pagerState.currentPage, config.years)
@@ -55,8 +72,7 @@ fun DatePicker(
             DatePickerViewState.Calendar -> {
                 HorizontalPager(state = pagerState, verticalAlignment = Alignment.Top) {
                     val page = CalendarPageData(it, config.years)
-                        CalendarMonth(state.date, config, page.year, page.month, uiProvider)
-
+                    calendarMonth(page.year, page.month)
                 }
             }
 
@@ -75,7 +91,7 @@ fun DatePicker(
             }
         }
     }
-    Column(modifier = Modifier.animateContentSize()) {
+    Column(modifier = modifier.animateContentSize()) {
         calendarItems()
     }
 }

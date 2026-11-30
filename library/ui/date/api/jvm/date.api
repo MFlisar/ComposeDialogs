@@ -42,10 +42,10 @@ public final class com/michaelflisar/composedialogs/date/resources/String0_commo
 	public static final fun getComposedialogs_date_today (Lcom/michaelflisar/composedialogs/date/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 }
 
-public final class com/michaelflisar/composedialogs/dialogs/date/ComposableSingletons$DatePickerDefaultsKt {
-	public static final field INSTANCE Lcom/michaelflisar/composedialogs/dialogs/date/ComposableSingletons$DatePickerDefaultsKt;
+public final class com/michaelflisar/composedialogs/dialogs/date/ComposableSingletons$DatePickerButtonsKt {
+	public static final field INSTANCE Lcom/michaelflisar/composedialogs/dialogs/date/ComposableSingletons$DatePickerButtonsKt;
 	public fun <init> ()V
-	public final fun getLambda$1059099308$ComposeDialogs_composedialogs_ui_date ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$166242537$ComposeDialogs_composedialogs_ui_date ()Lkotlin/jvm/functions/Function2;
 }
 
 public final class com/michaelflisar/composedialogs/dialogs/date/DateColor : java/lang/Enum {
@@ -63,6 +63,10 @@ public final class com/michaelflisar/composedialogs/dialogs/date/DatePickerButto
 	public static fun getEntries ()Lkotlin/enums/EnumEntries;
 	public static fun valueOf (Ljava/lang/String;)Lcom/michaelflisar/composedialogs/dialogs/date/DatePickerButtonType;
 	public static fun values ()[Lcom/michaelflisar/composedialogs/dialogs/date/DatePickerButtonType;
+}
+
+public final class com/michaelflisar/composedialogs/dialogs/date/DatePickerButtonsKt {
+	public static final fun DatePickerButtons-WH-ejsw (Lcom/michaelflisar/composedialogs/dialogs/date/DateUIProvider;Lcom/michaelflisar/composedialogs/dialogs/date/DatePickerState;Lcom/michaelflisar/composedialogs/dialogs/date/DatePickerConfig;ZFLkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
 }
 
 public abstract interface class com/michaelflisar/composedialogs/dialogs/date/DatePickerCellType {
@@ -95,10 +99,6 @@ public final class com/michaelflisar/composedialogs/dialogs/date/DatePickerCellT
 	public fun toString ()Ljava/lang/String;
 }
 
-public final class com/michaelflisar/composedialogs/dialogs/date/DatePickerButtonsKt {
-	public static final fun DatePickerButtons (Lcom/michaelflisar/composedialogs/dialogs/date/DateUIProvider;Lcom/michaelflisar/composedialogs/dialogs/date/DatePickerState;Lcom/michaelflisar/composedialogs/dialogs/date/DatePickerConfig;ZLkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
-}
-
 public final class com/michaelflisar/composedialogs/dialogs/date/DatePickerConfig {
 	public static final field $stable I
 	public final fun getDateCellHeight-D9Ej5fM ()F
@@ -115,6 +115,7 @@ public final class com/michaelflisar/composedialogs/dialogs/date/DatePickerConfi
 }
 
 public final class com/michaelflisar/composedialogs/dialogs/date/DatePickerDateKt {
+	public static final fun getDateSaver ()Landroidx/compose/runtime/saveable/Saver;
 	public static final fun rememberDatePickerDate (Lkotlinx/datetime/LocalDate;Landroidx/compose/runtime/Composer;II)Landroidx/compose/runtime/MutableState;
 }
 
@@ -135,6 +136,10 @@ public final class com/michaelflisar/composedialogs/dialogs/date/DatePickerIcon 
 	public static fun values ()[Lcom/michaelflisar/composedialogs/dialogs/date/DatePickerIcon;
 }
 
+public final class com/michaelflisar/composedialogs/dialogs/date/DatePickerKt {
+	public static final fun DatePicker (Lcom/michaelflisar/composedialogs/dialogs/date/DateUIProvider;Lcom/michaelflisar/composedialogs/dialogs/date/DatePickerState;Lcom/michaelflisar/composedialogs/dialogs/date/DatePickerConfig;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+}
+
 public final class com/michaelflisar/composedialogs/dialogs/date/DatePickerState {
 	public static final field $stable I
 	public final fun getSelectedDateEnabled ()Z
@@ -147,13 +152,97 @@ public final class com/michaelflisar/composedialogs/dialogs/date/DatePickerState
 	public static final fun rememberDatePickerState (Landroidx/compose/runtime/MutableState;Lcom/michaelflisar/composedialogs/dialogs/date/DatePickerConfig;Landroidx/compose/runtime/Composer;I)Lcom/michaelflisar/composedialogs/dialogs/date/DatePickerState;
 }
 
-public final class com/michaelflisar/composedialogs/dialogs/date/DatePickerKt {
-	public static final fun DatePicker (Lcom/michaelflisar/composedialogs/dialogs/date/DateUIProvider;Lcom/michaelflisar/composedialogs/dialogs/date/DatePickerState;Lcom/michaelflisar/composedialogs/dialogs/date/DatePickerConfig;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
-}
-
 public final class com/michaelflisar/composedialogs/dialogs/date/DatePickerTexts {
 	public static final field $stable I
 	public final fun getToday ()Ljava/lang/String;
+}
+
+public final class com/michaelflisar/composedialogs/dialogs/date/DateRange {
+	public static final field $stable I
+	public fun <init> ()V
+	public fun <init> (Lkotlinx/datetime/LocalDate;Lkotlinx/datetime/LocalDate;)V
+	public synthetic fun <init> (Lkotlinx/datetime/LocalDate;Lkotlinx/datetime/LocalDate;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lkotlinx/datetime/LocalDate;
+	public final fun component2 ()Lkotlinx/datetime/LocalDate;
+	public final fun copy (Lkotlinx/datetime/LocalDate;Lkotlinx/datetime/LocalDate;)Lcom/michaelflisar/composedialogs/dialogs/date/DateRange;
+	public static synthetic fun copy$default (Lcom/michaelflisar/composedialogs/dialogs/date/DateRange;Lkotlinx/datetime/LocalDate;Lkotlinx/datetime/LocalDate;ILjava/lang/Object;)Lcom/michaelflisar/composedialogs/dialogs/date/DateRange;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getEnd ()Lkotlinx/datetime/LocalDate;
+	public final fun getStart ()Lkotlinx/datetime/LocalDate;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class com/michaelflisar/composedialogs/dialogs/date/DateRangePickerCellType {
+	public abstract fun getEnabled ()Z
+	public abstract fun getInRange ()Z
+	public abstract fun getSelectedEnd ()Z
+	public abstract fun getSelectedStart ()Z
+	public abstract fun getToday ()Z
+}
+
+public final class com/michaelflisar/composedialogs/dialogs/date/DateRangePickerCellType$CurrentMonth : com/michaelflisar/composedialogs/dialogs/date/DateRangePickerCellType {
+	public static final field $stable I
+	public fun <init> (ZZZZZ)V
+	public final fun component1 ()Z
+	public final fun component2 ()Z
+	public final fun component3 ()Z
+	public final fun component4 ()Z
+	public final fun component5 ()Z
+	public final fun copy (ZZZZZ)Lcom/michaelflisar/composedialogs/dialogs/date/DateRangePickerCellType$CurrentMonth;
+	public static synthetic fun copy$default (Lcom/michaelflisar/composedialogs/dialogs/date/DateRangePickerCellType$CurrentMonth;ZZZZZILjava/lang/Object;)Lcom/michaelflisar/composedialogs/dialogs/date/DateRangePickerCellType$CurrentMonth;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getEnabled ()Z
+	public fun getInRange ()Z
+	public fun getSelectedEnd ()Z
+	public fun getSelectedStart ()Z
+	public fun getToday ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/michaelflisar/composedialogs/dialogs/date/DateRangePickerCellType$OtherMonth : com/michaelflisar/composedialogs/dialogs/date/DateRangePickerCellType {
+	public static final field $stable I
+	public fun <init> (ZZZZZ)V
+	public synthetic fun <init> (ZZZZZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Z
+	public final fun component2 ()Z
+	public final fun component3 ()Z
+	public final fun component4 ()Z
+	public final fun component5 ()Z
+	public final fun copy (ZZZZZ)Lcom/michaelflisar/composedialogs/dialogs/date/DateRangePickerCellType$OtherMonth;
+	public static synthetic fun copy$default (Lcom/michaelflisar/composedialogs/dialogs/date/DateRangePickerCellType$OtherMonth;ZZZZZILjava/lang/Object;)Lcom/michaelflisar/composedialogs/dialogs/date/DateRangePickerCellType$OtherMonth;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getEnabled ()Z
+	public fun getInRange ()Z
+	public fun getSelectedEnd ()Z
+	public fun getSelectedStart ()Z
+	public fun getToday ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/michaelflisar/composedialogs/dialogs/date/DateRangePickerDateKt {
+	public static final fun rememberDateRangePickerDate (Lcom/michaelflisar/composedialogs/dialogs/date/DateRange;Landroidx/compose/runtime/Composer;II)Landroidx/compose/runtime/MutableState;
+}
+
+public final class com/michaelflisar/composedialogs/dialogs/date/DateRangePickerKt {
+	public static final fun DateRangePicker (Lcom/michaelflisar/composedialogs/dialogs/date/DateRangeUIProvider;Lcom/michaelflisar/composedialogs/dialogs/date/DateRangePickerState;Lcom/michaelflisar/composedialogs/dialogs/date/DatePickerConfig;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class com/michaelflisar/composedialogs/dialogs/date/DateRangePickerState {
+	public static final field $stable I
+	public final fun getDateRange ()Landroidx/compose/runtime/MutableState;
+	public final fun getSelectedDateEnabled ()Z
+	public final fun onSelectedDateClick ()V
+}
+
+public final class com/michaelflisar/composedialogs/dialogs/date/DateRangePickerStateKt {
+	public static final fun rememberDateRangePickerState (Landroidx/compose/runtime/MutableState;Lcom/michaelflisar/composedialogs/dialogs/date/DatePickerConfig;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;II)Lcom/michaelflisar/composedialogs/dialogs/date/DateRangePickerState;
+}
+
+public abstract interface class com/michaelflisar/composedialogs/dialogs/date/DateRangeUIProvider : com/michaelflisar/composedialogs/dialogs/date/DateUIProvider {
+	public abstract fun CalendarRangeCell (Lkotlinx/datetime/LocalDate;Lcom/michaelflisar/composedialogs/dialogs/date/DateRangePickerCellType;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function0;Landroidx/compose/runtime/Composer;I)V
 }
 
 public final class com/michaelflisar/composedialogs/dialogs/date/DateTextStyle : java/lang/Enum {
@@ -195,3 +284,4 @@ public final class com/michaelflisar/composedialogs/dialogs/date/utils/DateUtil 
 	public final fun now ()Lkotlinx/datetime/LocalDateTime;
 	public final fun today ()Lkotlinx/datetime/LocalDate;
 }
+

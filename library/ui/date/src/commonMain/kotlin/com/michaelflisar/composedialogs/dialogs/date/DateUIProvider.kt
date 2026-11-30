@@ -51,6 +51,33 @@ sealed interface DatePickerCellType {
     ) : DatePickerCellType
 }
 
+/** Describes a calendar cell's relationship to the selected date range. */
+sealed interface DateRangePickerCellType {
+    val selectedStart: Boolean
+    val selectedEnd: Boolean
+    val inRange: Boolean
+    val today: Boolean
+    val enabled: Boolean
+
+    /** A day belonging to the displayed month. */
+    data class CurrentMonth(
+        override val selectedStart: Boolean,
+        override val selectedEnd: Boolean,
+        override val inRange: Boolean,
+        override val today: Boolean,
+        override val enabled: Boolean
+    ) : DateRangePickerCellType
+
+    /** A disabled day filling a partial week. */
+    data class OtherMonth(
+        override val selectedStart: Boolean,
+        override val selectedEnd: Boolean,
+        override val inRange: Boolean,
+        override val today: Boolean = false,
+        override val enabled: Boolean = false
+    ) : DateRangePickerCellType
+}
+
 /** UI rendering contract for the date picker's calendar and selection controls. */
 interface DateUIProvider {
 
@@ -121,6 +148,19 @@ interface DateUIProvider {
     fun CalendarCell(
         date: LocalDate,
         type: DatePickerCellType,
+        modifier: Modifier,
+        onClick: () -> Unit
+    )
+}
+
+/** UI rendering contract for date-range calendar cells, sharing the rest of [DateUIProvider]. */
+interface DateRangeUIProvider : DateUIProvider {
+
+    /** Renders one calendar day, including its selected range and enabled state. */
+    @Composable
+    fun CalendarRangeCell(
+        date: LocalDate,
+        type: DateRangePickerCellType,
         modifier: Modifier,
         onClick: () -> Unit
     )

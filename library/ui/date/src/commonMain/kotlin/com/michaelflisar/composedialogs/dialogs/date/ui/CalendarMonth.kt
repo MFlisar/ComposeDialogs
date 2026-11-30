@@ -1,8 +1,5 @@
 package com.michaelflisar.composedialogs.dialogs.date.ui
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -18,16 +15,17 @@ import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
 import com.michaelflisar.composedialogs.dialogs.date.DatePickerConfig
 import com.michaelflisar.composedialogs.dialogs.date.DatePickerCellType
+import com.michaelflisar.composedialogs.dialogs.date.DateRangePickerCellType
+import com.michaelflisar.composedialogs.dialogs.date.DateRangePickerState
 import com.michaelflisar.composedialogs.dialogs.date.utils.DateUtil
 import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.DayOfWeek
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.plus
-import com.michaelflisar.composedialogs.dialogs.date.DateColor
+import com.michaelflisar.composedialogs.dialogs.date.DateRangeUIProvider
 import com.michaelflisar.composedialogs.dialogs.date.DateUIProvider
 
 @Composable
@@ -38,7 +36,84 @@ internal fun CalendarMonth(
     month: Int,
     uiProvider: DateUIProvider
 ) {
-    val ui = uiProvider
+    CalendarMonthContent(
+        config = config,
+        year = year,
+        month = month,
+        uiProvider = uiProvider,
+        onDateClick = { state.value = it }
+    ) { date, isCurrentMonth, today, modifier, onClick ->
+        val selected = date == state.value
+        val type = if (isCurrentMonth) {
+            DatePickerCellType.CurrentMonth(selected = selected, today = today)
+        } else {
+            DatePickerCellType.OtherMonth(selected = selected)
+        }
+        uiProvider.CalendarCell(date, type, modifier, onClick)
+    }
+}
+
+@Composable
+internal fun CalendarRangeMonth(
+    state: DateRangePickerState,
+    config: DatePickerConfig,
+    year: Int,
+    month: Int,
+    uiProvider: DateRangeUIProvider
+) {
+    CalendarMonthContent(
+        config = config,
+        year = year,
+        month = month,
+        uiProvider = uiProvider,
+        onDateClick = state::onDateClick
+    ) { date, isCurrentMonth, today, modifier, onClick ->
+        val range = state.dateRange.value
+        val selectedStart = date == range.start
+        val selectedEnd = date == range.end
+        val inRange = range.start != null &&
+            range.end != null &&
+            date >= range.start &&
+            date <= range.end
+        val enabled = isCurrentMonth && state.isDateSelectable(date)
+        val type = if (isCurrentMonth) {
+            DateRangePickerCellType.CurrentMonth(
+                selectedStart = selectedStart,
+                selectedEnd = selectedEnd,
+                inRange = inRange,
+                today = today,
+                enabled = enabled
+            )
+        } else {
+            DateRangePickerCellType.OtherMonth(
+                selectedStart = selectedStart,
+                selectedEnd = selectedEnd,
+                inRange = inRange
+            )
+        }
+        uiProvider.CalendarRangeCell(date, type, modifier) {
+            if (enabled) {
+                onClick()
+            }
+        }
+    }
+}
+
+@Composable
+private fun CalendarMonthContent(
+    config: DatePickerConfig,
+    year: Int,
+    month: Int,
+    uiProvider: DateUIProvider,
+    onDateClick: (LocalDate) -> Unit,
+    calendarCell: @Composable (
+        date: LocalDate,
+        isCurrentMonth: Boolean,
+        today: Boolean,
+        modifier: Modifier,
+        onClick: () -> Unit
+    ) -> Unit
+) {
     val firstDayOfMonth = remember(year, month) {
         derivedStateOf {
             DateUtil.firstDateOfMonth(year, month)
@@ -91,25 +166,15 @@ internal fun CalendarMonth(
             Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                 repeat(7) { col ->
                     val date = items.value[row * 7 + col]
-                    val selected = date == state.value
                     val isCurrentMonth = date.year == year && date.month == firstDayOfMonth.value.month
-                    val type = if (isCurrentMonth) {
-                        DatePickerCellType.CurrentMonth(
-                            selected = selected,
-                            today = date == today.value
-                        )
-                    } else {
-                        DatePickerCellType.OtherMonth(
-                            selected = selected
-                        )
-                    }
-                    ui.CalendarCell(
-                        date = date,
-                        type = type,
-                        modifier = modifierCell
+                    calendarCell(
+                        date,
+                        isCurrentMonth,
+                        date == today.value,
+                        modifierCell
                     ) {
-                        if (type is DatePickerCellType.CurrentMonth) {
-                            state.value = date
+                        if (isCurrentMonth) {
+                            onDateClick(date)
                         }
                     }
                 }
